@@ -281,4 +281,110 @@ fun main() {
 ## Advanced: Delegation (Small example is added, need more)
 ## Advanced: Delegated properties
 
-## Multiplatform``
+## Multiplatform
+
+## toString(), equals() and hashCode()
+```
+fun main() {
+
+    // Simple Foo class
+    println("Simple Foo class")
+    val a = Foo("Hello")
+    val b = Foo("Hello")
+    println(a) //Foo@7530d0a  as it uses standard 'toString' realization. So there are two different objects in memory: 'a' and 'b'.
+    println(b) //Foo@27bc2616
+    println(a == b) //false   here 'equals' method is used. As objects are compared by link which is unique.
+    println(a.equals(b))  //false
+    println(a.hashCode())  //122883338
+    println(b.hashCode())  //666641942
+    println(a.hashCode() == b.hashCode())
+
+    println(a === b) //false   here the comparison is done by link too.
+    println()
+
+
+
+    // Simple Foo class with overridden 'toString'
+    println("Simple Foo class with overridden 'toString'")
+    val a1 = FooWithOverridenToString("Hello")
+    val b1 = FooWithOverridenToString("Hello")
+    println(a1) //FooWithOverridenToString(param='Hello')
+    println(b1) //FooWithOverridenToString(param='Hello')
+    println(a1 == b1) //false
+    println(a1.equals(b1))  //false
+    println(a1.hashCode())  //1198108795
+    println(b1.hashCode())  //214126413
+    println(a1.hashCode() == b1.hashCode())  //false
+
+    println(a1 === b1) //false
+    println()
+
+
+    // Simple Foo class with overridden 'toString', 'equals' and 'hashCode'
+    println("Simple Foo class with overridden 'toString', 'equals' and 'hashCode'")
+    val a2 = FooWithOverridenToStringEqualsAndHashcode("Hello")
+    val b2 = FooWithOverridenToStringEqualsAndHashcode("Hello")
+    println(a2) //FooWithOverridenToStringEqualsAndHashcode(param='Hello')
+    println(b2) //FooWithOverridenToStringEqualsAndHashcode(param='Hello')
+    println(a2 == b2) //true
+    println(a2.equals(b2))  //true
+    println(a2.hashCode())  //69609650
+    println(b2.hashCode())  //69609650
+    println(a2.hashCode() == b2.hashCode())  //true
+
+    println(a2 === b2) //false
+    println()
+
+
+    // Simple Foo data class
+    println("Simple Foo data class")
+    val a3 = FooDataClass("Hello")
+    val b3 = FooDataClass("Hello")
+    println(a3) //FooDataClass(param='Hello')
+    println(b3) //FooDataClass(param='Hello')
+    println(a3 == b3) //true
+    println(a3.equals(b3))  //true
+    println(a3.hashCode())  //69609650
+    println(b3.hashCode())  //69609650
+    println(a3.hashCode() == b3.hashCode())  //true
+
+    println(a3 === b3) //false
+    println()
+    
+
+}
+
+
+
+class Foo(val param: String)
+
+class FooWithOverridenToString(val param: String) {
+    override fun toString(): String {
+        return "FooWithOverridenToString(param='$param')"
+    }
+}
+
+class FooWithOverridenToStringEqualsAndHashcode(val param: String) {
+    override fun toString(): String {
+        return "FooWithOverridenToStringEqualsAndHashcode(param='$param')"  //not you can select Implement OR Override. If select override, then no usefull realization will be provided. Just only mocks.
+    }
+
+    override fun equals(other: Any?): Boolean {
+        if(this === other) return true
+        if(javaClass != other?.javaClass) return false
+
+        other as FooWithOverridenToStringEqualsAndHashcode
+
+        return param == other.param
+    }
+
+    override fun hashCode(): Int {
+        return param.hashCode()
+    }
+
+}
+
+data class FooDataClass(val param: String)
+
+```
+``
