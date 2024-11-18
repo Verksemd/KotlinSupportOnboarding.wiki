@@ -3,6 +3,7 @@
 ## Onboarding meetings content:
 1. https://github.com/Verksemd/KotlinSupportOnboarding/wiki/1
 2. https://github.com/Verksemd/KotlinSupportOnboarding/wiki/2
+3. https://github.com/Verksemd/KotlinSupportOnboarding/wiki/3
 
 
 ## [Kotlin concepts with code examples](https://github.com/Verksemd/KotlinSupportOnboarding/wiki/Kotlin-concepts-onboarding)
