@@ -428,4 +428,3 @@ class FooWithOverridenToStringEqualsAndHashcode(val param: String) {
 data class FooDataClass(val param: String)
 
 ```
-``
