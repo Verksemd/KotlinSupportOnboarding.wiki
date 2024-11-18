@@ -4,6 +4,8 @@
 1. https://github.com/Verksemd/KotlinSupportOnboarding/wiki/1
 2. https://github.com/Verksemd/KotlinSupportOnboarding/wiki/2
 3. https://github.com/Verksemd/KotlinSupportOnboarding/wiki/3
+4. https://github.com/Verksemd/KotlinSupportOnboarding/wiki/4
+5. https://github.com/Verksemd/KotlinSupportOnboarding/wiki/5
 
 
 ## [Kotlin concepts with code examples](https://github.com/Verksemd/KotlinSupportOnboarding/wiki/Kotlin-concepts-onboarding)
