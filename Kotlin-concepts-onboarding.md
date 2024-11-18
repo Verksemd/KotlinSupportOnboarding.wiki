@@ -37,7 +37,8 @@ It is a class that cannot be inherited. In Kotlin, all classes are final by defa
 ## “Static” Companion objects and Object declarations
 `"Static" objects
 Companion object:
-```
+
+```kotlin
 class Example {
     companion object {
         fun printMessage() {
@@ -62,13 +63,15 @@ fun main() {
 }
 ```
 
+
 // Try to use Kotlin static objects from Java via @JvmStatic annotation`
 
 
 ## Any
 It is a universal base type from which all other classes inherit. It is similar to Object in Java but has certain differences and additional features. In Kotlin, types such as Int, String, List, and any user-defined type inherit from Any.
 
-``` fun printInfo(value: Any) {
+```kotlin
+fun printInfo(value: Any) {
     when (value) {
         is String -> println("Value is String: ${value.length}")
         is Int -> println("Value is Int: ${value * 2}")
@@ -82,6 +85,7 @@ fun main() {
     printInfo(3.14)
 }
 ```
+
 
 ## Nothing
 https://kotlinlang.org/docs/exceptions.html#the-nothing-type
@@ -104,7 +108,7 @@ Add more examples.
 Why is it a runtime check? Discuss
 
 ## Inline functions
-```
+```kotlin
 fun main() {
     foo(
         buzz()
@@ -183,7 +187,7 @@ ArrayIndexOutOfBoundsException
 ## Equality
 
 ## This
-``` 
+```kotlin
 class Bar {
     val a = 1
     fun foo (){}
@@ -220,16 +224,14 @@ fun main() {
 ## Advanced: Generics, Type erasure
 
 ## Advanced: Functional (SAM) interfaces
-`fun interface KRunnable {`
-   `fun invoke()`
-`}`
+
 
 ## Advanced: Mangling﻿
 
 ## Advanced: Lambdas
 Kotlin's type inference is our best friend
 
-```
+```kotlin
 () -> Unit
 fun main() {
     val a = {}
@@ -302,7 +304,7 @@ fun main() {
 ## Advanced: Async programming
 ## Advanced: Coroutines
 ## Advanced: Delegation (Small example is added, need more)
-```
+```kotlin
 interface Base {
     fun print()
 }
@@ -323,7 +325,7 @@ fun main() {
 ## Multiplatform
 
 ## toString(), equals() and hashCode()
-```
+```kotlin
 fun main() {
 
     // Simple Foo class
