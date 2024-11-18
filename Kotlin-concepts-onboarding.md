@@ -104,9 +104,32 @@ Add more examples.
 Why is it a runtime check? Discuss
 
 ## Inline functions
-Examples are added to the main Onboarding Excel table (Sheet2)
+```
+fun main() {
+    foo(
+        buzz()
+    )
+}
 
-Control flow (if, when, for/while, try/catch, continue, break, return), Return to labels, Exceptions (Throwable)
+
+fun foo(x: String): String {
+    return ""
+}
+
+fun buzz(): String {  //try to run the code and look at the stacktrace. Then add 'inline' for buzz and try to run the code again and look at the stacktrace again.
+    printStackTrace()
+    return ""
+}
+
+fun printStackTrace() {
+    val stackTraceElements = Thread.currentThread().stackTrace
+    stackTraceElements.forEach { element ->
+        println(element)
+    }
+}
+```
+
+## Control flow (if, when, for/while, try/catch, continue, break, return), Return to labels, Exceptions (Throwable)
 
 
 ## Checked(by compiler if the declaration has exception) and unchecked exceptions (there are no checked exceptions in Kotlin)
@@ -279,6 +302,22 @@ fun main() {
 ## Advanced: Async programming
 ## Advanced: Coroutines
 ## Advanced: Delegation (Small example is added, need more)
+```
+interface Base {
+    fun print()
+}
+
+class BaseImpl(val x: Int) : Base {
+    override fun print() { print(x) }
+}
+
+class Derived(b: Base) : Base by b
+
+fun main() {
+    val base = BaseImpl(10)
+    Derived(base).print()
+}
+```
 ## Advanced: Delegated properties
 
 ## Multiplatform
