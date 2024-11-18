@@ -27,7 +27,8 @@ In Kotlin, primitive types are represented by wrapper classes that are compiled 
 When Kotlin code is compiled for the JVM, numbers such as Int and Double are compiled into JVM primitive types (int, double), which ensures performance comparable to Java.
 
 
-## PrimitiveArrays ([BooleanArray](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-boolean-array/), [IntArray](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-int-array/), etc) https://kotlinlang.org/docs/arrays.html#primitive-type-arrays
+## PrimitiveArrays
+([BooleanArray](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-boolean-array/), [IntArray](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-int-array/), etc) https://kotlinlang.org/docs/arrays.html#primitive-type-arrays
 
 ## Final class
 It is a class that cannot be inherited. In Kotlin, all classes are final by default unless explicitly specified otherwise. This means that subclasses cannot be created from them.To make a class inheritable, it needs to be opened (by adding the open modifier). This is used to protect a class from being inherited.
@@ -35,30 +36,30 @@ It is a class that cannot be inherited. In Kotlin, all classes are final by defa
 
 ## “Static” Companion objects and Object declarations
 `"Static" objects
-
 Companion object:
-class Example {
-    companion object {
-        fun printMessage() {
-            println("Hi from companion object")
-        }
-    }
-}
 
-fun main() {
-    Example.printMessage()
-}
+`class Example {`
+    `companion object {`
+        `fun printMessage() {`
+            `println("Hi from companion object")`
+        `}`
+    `}`
+`}`
 
-Object:
-object Singleton {
-    fun showMessage() {
-        println("Hi from singleton.")
-    }
-}
+`fun main() {`
+    `Example.printMessage()`
+`}`
 
-fun main() {
-    Singleton.showMessage()
-}
+`Object:`
+`object Singleton {`
+    `fun showMessage() {`
+        `println("Hi from singleton.")`
+    `}`
+`}`
+
+`fun main() {`
+    `Singleton.showMessage()`
+`}`
 
 // Try to use Kotlin static objects from Java via @JvmStatic annotation`
 
