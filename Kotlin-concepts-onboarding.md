@@ -204,11 +204,9 @@ fun main() {
 ## Advanced: Mangling﻿
 
 ## Advanced: Lambdas
+Kotlin's type inference is our best friend
+
 ```
-lambda. 
-
-Kotlin type inference is our best friend
-
 () -> Unit
 fun main() {
     val a = {}
