@@ -16,6 +16,7 @@ https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-array/
 
 ## Collections (List, Set, Map)
 https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/
+
 https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/-mutable-collection/
 
 ## Iterable:
@@ -50,8 +51,11 @@ class Example {
 fun main() {
     Example.printMessage()
 }
+```
 
 Object:
+
+```kotlin
 object Singleton {
     fun showMessage() {
         println("Hi from singleton.")
@@ -357,6 +361,25 @@ fun main() {
 ## Advanced: Generics, Variance
 ## Advanced: Generics, Star projection
 ## Advanced: Generics, Type erasure
+
+Type checks with generics cannot be done at compile-time due to type erasure. This means that the actual type of a generic parameter (T) is not preserved after compilation.
+
+```kotlin
+fun <T> checkType(obj: T) {
+    if (obj is String) {
+        println("It's a String")
+    } else {
+        println("It's not a String")
+    }
+}
+
+fun main() {
+    val str: Any = "Hello"
+    checkType(str)  // Runtime check
+}
+```
+At runtime, the actual type of T (e.g., String) is determined, but during compile-time, the compiler has no knowledge of the specific type of T, making type checks like obj is String impossible at compile-time.
+
 
 ## Advanced: Functional (SAM) interfaces
 
