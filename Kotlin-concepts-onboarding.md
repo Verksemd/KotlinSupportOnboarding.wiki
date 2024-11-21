@@ -102,7 +102,23 @@ Examples are added to the main Onboarding Excel table (Sheet2)
 
 
 ## Smartcasts (is, as(unsafe), as?(safe))
-Add more examples.
+Is or !Is 
+Runtime check:
+```
+fun main() {
+   val a: Any = "Hello"
+   printLength(a)       //Output: 5
+   printLength(1)       //Output: Not a string
+}
+
+fun printLength(obj: Any) {
+   if(obj is String) {
+       println(obj.length) // obj is casted(smartcasted) to String
+   } else {
+       println("Not a string")
+   }
+}
+```
 
 ## “To perform a runtime check that identifies whether an object conforms to a given type, use the is operator or its negated form !is”
 Why is it a runtime check? Discuss
