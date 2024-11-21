@@ -104,7 +104,7 @@ Examples are added to the main Onboarding Excel table (Sheet2)
 ## Smartcasts (is, as(unsafe), as?(safe))
 Add more examples.
 
-“To perform a runtime check that identifies whether an object conforms to a given type, use the is operator or its negated form !is”
+## “To perform a runtime check that identifies whether an object conforms to a given type, use the is operator or its negated form !is”
 Why is it a runtime check? Discuss
 
 ## Inline functions
