@@ -225,7 +225,7 @@ fun main() {
 ```
 The exact type (Dog or Cat) of animal is unknown at compile time. The check with is happens at runtime, when the type is determined based on the actual object.
 
-An example with generics which shows why it is unable to know the type at compile time:
+An example with generics which shows why it is unable to know the type at compile time (plus read about **Type erasure**):
 ```kotlin
 fun <T> checkType(obj: T) {
     if (obj is String) {
