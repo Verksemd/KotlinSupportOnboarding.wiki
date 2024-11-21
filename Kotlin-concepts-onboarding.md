@@ -104,7 +104,7 @@ Examples are added to the main Onboarding Excel table (Sheet2)
 ## Smartcasts (is, as(unsafe), as?(safe))
 Is or !Is 
 Runtime check:
-```
+```kotlin
 fun main() {
    val a: Any = "Hello"
    printLength(a)       //Output: 5
