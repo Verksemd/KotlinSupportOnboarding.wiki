@@ -272,8 +272,21 @@ fun printStackTrace() {
 }
 ```
 
-## Control flow (if, when, for/while, try/catch, continue, break, return), Return to labels, Exceptions (Throwable)
+## Control flow (if, when, for/while, try/catch, continue, break, return), Return to labels, 
 
+## Exceptions (Throwable)
+
+class Throwable
+
+https://kotlinlang.org/docs/exceptions.html#exception-hierarchy
+
+```kotlin
+class MyCustomException(message: String) : Exception(message)
+
+fun main() {
+    throw MyCustomException("This is a custom exception")
+}
+```
 
 ## Checked(by compiler if the declaration has exception) and unchecked exceptions (there are no checked exceptions in Kotlin)
 NullPointerException
