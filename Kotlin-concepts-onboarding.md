@@ -195,7 +195,52 @@ Downcasting is used when you are sure that an object is actually an instance of 
 
 
 ## “To perform a runtime check that identifies whether an object conforms to a given type, use the is operator or its negated form !is”
-Why is it a runtime check? Discuss
+Why is it a runtime check? 
+
+In Kotlin, type checks with is are done at runtime because the exact type of an object (e.g., Any, polymorphic types, or generics) may not be known at compile time. This is especially true when working with dynamic objects, polymorphism, or generic types, where the actual type is determined during program execution.
+
+Compile-time checks are not possible because the type information may depend on runtime data. For example, when using Any, the compiler cannot determine the concrete type of an object beforehand. Similarly, with polymorphism, the type is not fully resolved until the object is instantiated. In generics, the type parameter is only known at runtime, making it impossible to check the specific type at compile time.
+
+
+polymorphic type checks are done at runtime because the actual type of an object is determined when the program runs, not at compile time.
+
+```kotlin
+open class Animal
+class Dog : Animal()
+class Cat : Animal()
+
+fun checkAnimal(animal: Animal) {
+    if (animal is Dog) println("It's a Dog")
+    else if (animal is Cat) println("It's a Cat")
+}
+
+fun main() {
+    val animal: Animal = Dog()  // Type is determined at runtime
+    checkAnimal(animal)  // Output: It's a Dog
+}
+```
+The exact type (Dog or Cat) of animal is unknown at compile time. The check with is happens at runtime, when the type is determined based on the actual object.
+
+An example with generics which shows why it is unable to know the type at compile time:
+```kotlin
+fun <T> checkType(obj: T) {
+    if (obj is String) {
+        println("It's a String")
+    } else {
+        println("It's not a String")
+    }
+}
+
+fun main() {
+    val str: Any = "Hello"
+    val num: Any = 42
+
+    checkType(str)  // Output: It's a String
+    checkType(num)  // Output: It's not a String
+}
+```
+
+
 
 ## Inline functions
 ```kotlin
