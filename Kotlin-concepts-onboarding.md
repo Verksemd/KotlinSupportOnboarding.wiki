@@ -120,6 +120,78 @@ fun printLength(obj: Any) {
 }
 ```
 
+In Kotlin, type casting can be done both upwards (upcasting) and downwards (downcasting) in the type hierarchy.
+
+1. Upcasting
+Upcasting is the process of casting an object from a more specific type to a more general one. In Kotlin, this is always safe because every type (except Nothing) is a subtype of Any, the most general type in the language.
+
+When you cast an object to a more general type, you lose access to specific methods and properties that are available on the more specific type. However, this can be useful when you want to treat objects in a uniform way, even if they are of different specific types.
+
+```kotlin
+open class Animal
+class Dog : Animal()
+class Cat : Animal()
+
+fun main() {
+    val dog: Dog = Dog()
+    val animal: Animal = dog // upcasting: Dog becomes Animal
+
+    // animal cannot use Dog-specific methods
+}
+```
+Here, Dog (the more specific type) is cast to Animal (the more general type). 
+This works without any issues, and it's a safe cast because every Dog is an Animal.
+
+2. Downcasting
+Downcasting is the process of casting an object from a more general type to a more specific one. Unlike upcasting, this can be unsafe because not every object that is an instance of a general type can be cast to a more specific type. For example, an object of type Animal might not be a Dog but could be a Cat or another class.
+
+To prevent runtime errors, Kotlin provides two ways to perform downcasting:
+
+as — for unsafe downcasting. If the cast is not possible, a ClassCastException is thrown.
+as? — for safe downcasting. If the cast is not possible, null is returned instead of throwing an exception.
+
+Example with as (unsafe casting):
+```kotlin
+open class Animal
+class Dog : Animal()
+class Cat : Animal()
+
+fun main() {
+    val animal: Animal = Dog()  // animal is actually a Dog
+
+    val dog = animal as Dog  // Casting Animal to Dog
+    println(dog)  // Works because animal is a Dog
+
+    // val cat = animal as Cat  // Error: ClassCastException at runtime
+}
+```
+Casting animal as Dog works fine because animal is actually a Dog.
+However, casting animal as Cat would throw a ClassCastException at runtime, because Dog and Cat are not interchangeable types.
+
+
+Example with as? (safe casting):
+```kotlin
+open class Animal
+class Dog : Animal()
+class Cat : Animal()
+
+fun main() {
+    val animal: Animal = Dog()  // animal is actually a Dog
+
+    val dog = animal as? Dog  // Safe casting: Animal to Dog
+    println(dog)  // Works, returns the Dog object
+
+    val cat = animal as? Cat  // Safe casting, returns null
+    println(cat)  // null, because animal is not a Cat
+}
+```
+The cast to Dog works and returns the Dog object.
+The cast to Cat safely returns null, because animal is not a Cat.
+
+Upcasting is commonly used when you need to work with objects at a more general level, such as in collections of objects of a common base type. Upcasting (casting up the hierarchy) is always safe, and the compiler allows this without additional checks.
+Downcasting is used when you are sure that an object is actually an instance of a more specific type and you need to access methods that are only available in that specific type. Downcasting (casting down the hierarchy) can be unsafe and requires an explicit type check (such as using is), or safe casting with as? to avoid runtime exception
+
+
 ## “To perform a runtime check that identifies whether an object conforms to a given type, use the is operator or its negated form !is”
 Why is it a runtime check? Discuss
 
