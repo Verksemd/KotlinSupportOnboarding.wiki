@@ -113,7 +113,7 @@ fun main() {
 
 fun printLength(obj: Any) {
    if(obj is String) {
-       println(obj.length) // obj is casted(smartcasted) to String
+       println(obj.length) // obj is automatically implicitly casted(smartcasted) to String
    } else {
        println("Not a string")
    }
@@ -123,6 +123,7 @@ fun printLength(obj: Any) {
 In Kotlin, type casting can be done both upwards (upcasting) and downwards (downcasting) in the type hierarchy.
 
 1. Upcasting
+
 Upcasting is the process of casting an object from a more specific type to a more general one. In Kotlin, this is always safe because every type (except Nothing) is a subtype of Any, the most general type in the language.
 
 When you cast an object to a more general type, you lose access to specific methods and properties that are available on the more specific type. However, this can be useful when you want to treat objects in a uniform way, even if they are of different specific types.
@@ -143,6 +144,7 @@ Here, Dog (the more specific type) is cast to Animal (the more general type).
 This works without any issues, and it's a safe cast because every Dog is an Animal.
 
 2. Downcasting
+
 Downcasting is the process of casting an object from a more general type to a more specific one. Unlike upcasting, this can be unsafe because not every object that is an instance of a general type can be cast to a more specific type. For example, an object of type Animal might not be a Dog but could be a Cat or another class.
 
 To prevent runtime errors, Kotlin provides two ways to perform downcasting:
