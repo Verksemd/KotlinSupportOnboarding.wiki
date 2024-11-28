@@ -271,8 +271,129 @@ fun printStackTrace() {
     }
 }
 ```
+## **Google: use cases for inline functions.**
+
 
 ## Control flow (if, when, for/while, try/catch, continue, break, return), Return to labels, 
+
+if:
+```
+val number = 10
+if (number > 0) {
+    println("Positive number")
+} else {
+    println("Non-positive number")
+}
+```
+
+if as one-liner:
+```
+val result = if (number > 0) "Positive" else "Non-positive"
+println(result)
+```
+
+when (similar to switch):
+```
+val day = 3
+val dayName = when (day) {
+    1 -> "Monday"
+    2 -> "Tuesday"
+    3 -> "Wednesday"
+    else -> "Invalid day"
+}
+println(dayName)
+```
+
+when without a parameter:
+```
+val number = 15
+when {
+    number in 1..10 -> println("Between 1 and 10")
+    number > 10 -> println("Greater than 10")
+    else -> println("Invalid number")
+}
+```
+
+loops:
+```
+for (i in 1..5) {
+    println(i)
+}
+
+val numbers = listOf(1, 2, 3)
+for (num in numbers) {
+    println(num)
+}
+```
+
+while:
+```
+var count = 1
+while (count <= 5) {
+    println(count)
+    count++
+}
+```
+
+do-while:
+```
+var count = 1
+do {
+    println(count)
+    count++
+} while (count <= 5)
+```
+
+break / continue:
+```
+for (i in 1..10) {
+    if (i == 3) {
+        continue
+    }
+
+    if (i == 5) {
+        break
+    }
+    println(i)
+}
+```
+
+return:
+```
+fun checkNumber(number: Int): String {
+    if (number <= 0) return "Invalid number"
+    return "Valid number"
+}
+println(checkNumber(-1))  // Output: Invalid number
+```
+
+throw (explicit exception):
+```
+fun validateNumber(num: Int) {
+    if (num < 0) {
+        throw IllegalArgumentException("Num can not be < 0")
+    }
+    println("Num: $num")
+}
+```
+
+
+try-catch-finally:
+```
+fun readFile(filePath: String) {
+    val file = try {
+        File(filePath).bufferedReader()
+    } catch (e: FileNotFoundException) {
+        println("File not found")
+        return
+    } finally {
+        println("Closing the resource")  //this block will be executed always
+    }
+//reading the file
+    
+}
+```
+
 
 ## Exceptions (Throwable)
 
@@ -289,10 +410,11 @@ fun main() {
 ```
 
 ## Checked(by compiler if the declaration has exception) and unchecked exceptions (there are no checked exceptions in Kotlin)
-NullPointerException
-ArrayIndexOutOfBoundsException
+In comparison to Java, in Kotlin no need to specify that function will return an exception. You can use try-catch. You can throw the exception if you need.
+
 
 ## Packages and imports.
+
 
 ## Classes, constructors.
 ## Class members (constructors, init blocks, functions, properties, nested and inner classes, objects)
@@ -303,7 +425,6 @@ ArrayIndexOutOfBoundsException
 ## Overriding methods, properties
 
 ## Getters and setters
-
 ## Backing fields
 ## Backing properties﻿
 
@@ -320,6 +441,7 @@ ArrayIndexOutOfBoundsException
 ## Data classes and destructuring declarations
 
 ## Pair, Triple
+
 
 ## Enums
 ## Anonymous classes
